@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticker & Greeting Card Design Request Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .form-content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #4A90E2;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-number {
+            background: #4A90E2;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #4A90E2;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .note-box {
+            background: #f8f9fa;
+            border-left: 4px solid #4A90E2;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+
+        .note-box p {
+            color: #555;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .note-box strong {
+            color: #333;
+        }
+
+        .email-link {
+            color: #4A90E2;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .email-link:hover {
+            text-decoration: underline;
+        }
+
+        .conditional-section {
+            margin-left: 30px;
+            margin-top: 15px;
+            padding-left: 20px;
+            border-left: 3px solid #e0e0e0;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #4A90E2 0%, #2E5C8A 100%);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
+        }
+
+        .secondary-btn {
+            background: linear-gradient(135deg, #C7395F 0%, #9B2847 100%);
+        }
+
+        .secondary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(199, 57, 95, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .form-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Buff Stickers & Stuff Design Request Form</h1>
+            <p>Stickers & Greeting Cards</p>
+        </div>
+
+        <div class="form-content">
+            <form id="designForm">
+                <!-- SECTION 1: DESIGN DETAILS -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">1</span>
+                        Design Details
+                    </h2>
+
+                    <div class="form-group">
+                        <label for="clientName">Your Name <span class="required">*</span></label>
+                        <input type="text" id="clientName" name="clientName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientEmail">Email Address <span class="required">*</span></label>
+                        <input type="email" id="clientEmail" name="clientEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productType">Product Type <span class="required">*</span></label>
+                        <select id="productType" name="productType" required>
+                            <option value="">Select an option</option>
+                            <option value="stickers">Stickers</option>
+                            <option value="greeting-cards">Greeting Cards</option>
+                            <option value="both">Both Stickers & Greeting Cards</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="finalSize">Final Size/Dimensions <span class="required">*</span></label>
+                        <input type="text" id="finalSize" name="finalSize" placeholder="e.g., 3x3 inches, 5x7 inches" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity Needed</label>
+                        <input type="number" id="quantity" name="quantity" placeholder="e.g., 100" min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="colorPreferences">Color Preferences</label>
+                        <input type="text" id="colorPreferences" name="colorPreferences" placeholder="e.g., pastels, bright colors, specific hex codes">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="designStyle">Design Style/Theme</label>
+                        <input type="text" id="designStyle" name="designStyle" placeholder="e.g., minimalist, vintage, whimsical, floral">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="designDescription">What are you looking for? <span class="required">*</span></label>
+                        <textarea id="designDescription" name="designDescription" placeholder="Please describe your vision, any specific elements you want included, text/wording, overall mood, etc." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="textContent">Text/Wording to Include</label>
+                        <textarea id="textContent" name="textContent" placeholder="Any specific text, quotes, or messages you'd like on the design"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="designPurpose">Purpose/Occasion</label>
+                        <input type="text" id="designPurpose" name="designPurpose" placeholder="e.g., birthday, business branding, wedding, thank you cards">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="targetAudience">Target Audience</label>
+                        <input type="text" id="targetAudience" name="targetAudience" placeholder="Who is this design for?">
+                    </div>
+
+                    <div class="note-box">
+                        <p><strong>📎 Have inspiration to share?</strong></p>
+                        <p>Please email any screenshots, images, or Pinterest boards to <a href="mailto:Heidibuffington@gmail.com" class="email-link">Heidibuffington@gmail.com</a>. Visual references are incredibly helpful!</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: PRODUCTION -->
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-number">2</span>
+                        Production
+                    </h2>
+
+                    <div class="form-group">
+                        <label>Who will handle printing? <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="printingHeidi" name="printing" value="heidi" required onclick="showPrintingOptions()">
+                                <label for="printingHeidi" style="margin: 0;">I'd like you to print them</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="printingClient" name="printing" value="client" required onclick="hidePrintingOptions()">
+                                <label for="printingClient" style="margin: 0;">I'll handle printing myself (design files only)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="printingOptions" class="conditional-section" style="display: none;">
+                        <div class="form-group">
+                            <label for="stickerFinish">Sticker Finish Preference</label>
+                            <select id="stickerFinish" name="stickerFinish">
+                                <option value="">Select an option</option>
+                                <option value="glossy">Glossy</option>
+                                <option value="matte">Matte</option>
+                                <option value="no-preference">No Preference</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>White Border/Outline</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="borderYes" name="whiteBorder" value="yes">
+                                    <label for="borderYes" style="margin: 0;">Yes, include a white outline around the sticker</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="borderNo" name="whiteBorder" value="no">
+                                    <label for="borderNo" style="margin: 0;">No, cut to the edge of the design</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cutStyle">Cut Style/Shape</label>
+                            <select id="cutStyle" name="cutStyle">
+                                <option value="">Select an option</option>
+                                <option value="die-cut">Die-cut (custom shape following the design)</option>
+                                <option value="circle">Circle</option>
+                                <option value="square">Square</option>
+                                <option value="rectangle">Rectangle</option>
+                                <option value="rounded-corners">Rounded corners</option>
+                                <option value="other">Other (please specify in notes)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paperType">Paper Type (for greeting cards)</label>
+                            <select id="paperType" name="paperType">
+                                <option value="">Select an option</option>
+                                <option value="cardstock">Standard Cardstock</option>
+                                <option value="premium">Premium/Textured</option>
+                                <option value="recycled">Recycled/Eco-friendly</option>
+                                <option value="no-preference">No Preference</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shippingAddress">Shipping Address</label>
+                            <textarea id="shippingAddress" name="shippingAddress" placeholder="Please provide your full shipping address if you'd like items shipped"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fileFormat">Preferred File Format (if receiving design files)</label>
+                        <select id="fileFormat" name="fileFormat">
+                            <option value="">Select an option</option>
+                            <option value="png">PNG</option>
+                            <option value="pdf">PDF</option>
+                            <option value="ai">Adobe Illustrator (AI)</option>
+                            <option value="svg">SVG</option>
+                            <option value="multiple">Multiple formats</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="neededBy">When do you need this by? <span class="required">*</span></label>
+                        <input type="date" id="neededBy" name="neededBy" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="revisions">How many rounds of revisions would you like included?</label>
+                        <select id="revisions" name="revisions">
+                            <option value="">Select an option</option>
+                            <option value="1">1 revision</option>
+                            <option value="2">2 revisions</option>
+                            <option value="3">3 revisions</option>
+                            <option value="unlimited">As many as needed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalInfo">Additional Information or Special Requests</label>
+                        <textarea id="additionalInfo" name="additionalInfo" placeholder="Anything else you'd like me to know?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="howHeard">How did you hear about me?</label>
+                        <input type="text" id="howHeard" name="howHeard" placeholder="e.g., Instagram, referral, Google search">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="submit-btn secondary-btn" onclick="downloadPDF()">📥 Download as PDF</button>
+                    <button type="submit" class="submit-btn primary-btn">📧 Email to Heidi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        function showPrintingOptions() {
+            document.getElementById('printingOptions').style.display = 'block';
+        }
+
+        function hidePrintingOptions() {
+            document.getElementById('printingOptions').style.display = 'none';
+        }
+
+        function downloadPDF() {
+            const form = document.getElementById('designForm');
+            
+            // Validate required fields
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const formData = new FormData(form);
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            let yPosition = 20;
+            const lineHeight = 7;
+            const pageHeight = doc.internal.pageSize.height;
+            const marginBottom = 20;
+
+            // Helper function to add text with page breaks
+            function addText(text, isBold = false, indent = 0) {
+                if (yPosition > pageHeight - marginBottom) {
+                    doc.addPage();
+                    yPosition = 20;
+                }
+                
+                if (isBold) {
+                    doc.setFont(undefined, 'bold');
+                } else {
+                    doc.setFont(undefined, 'normal');
+                }
+                
+                const maxWidth = 180 - indent;
+                const lines = doc.splitTextToSize(text, maxWidth);
+                
+                lines.forEach(line => {
+                    if (yPosition > pageHeight - marginBottom) {
+                        doc.addPage();
+                        yPosition = 20;
+                    }
+                    doc.text(line, 10 + indent, yPosition);
+                    yPosition += lineHeight;
+                });
+            }
+
+            // Title
+            doc.setFontSize(18);
+            addText('Buff Stickers & Stuff Design Request', true);
+            yPosition += 3;
+            
+            doc.setFontSize(11);
+            
+            // Section 1: Design Details
+            addText('DESIGN DETAILS', true);
+            yPosition += 2;
+            
+            addText(`Name: ${formData.get('clientName')}`);
+            addText(`Email: ${formData.get('clientEmail')}`);
+            addText(`Product Type: ${formData.get('productType')}`);
+            addText(`Final Size: ${formData.get('finalSize')}`);
+            addText(`Quantity: ${formData.get('quantity') || 'Not specified'}`);
+            addText(`Color Preferences: ${formData.get('colorPreferences') || 'Not specified'}`);
+            addText(`Design Style: ${formData.get('designStyle') || 'Not specified'}`);
+            addText(`Design Description: ${formData.get('designDescription')}`);
+            addText(`Text Content: ${formData.get('textContent') || 'None'}`);
+            addText(`Purpose: ${formData.get('designPurpose') || 'Not specified'}`);
+            addText(`Target Audience: ${formData.get('targetAudience') || 'Not specified'}`);
+            yPosition += 5;
+            
+            // Section 2: Production
+            addText('PRODUCTION', true);
+            yPosition += 2;
+            
+            addText(`Printing: ${formData.get('printing') === 'heidi' ? 'Heidi will print' : 'Client will print'}`);
+            
+            if (formData.get('printing') === 'heidi') {
+                addText(`Sticker Finish: ${formData.get('stickerFinish') || 'Not specified'}`);
+                addText(`White Border: ${formData.get('whiteBorder') || 'Not specified'}`);
+                addText(`Cut Style: ${formData.get('cutStyle') || 'Not specified'}`);
+                addText(`Paper Type: ${formData.get('paperType') || 'Not specified'}`);
+                addText(`Shipping Address: ${formData.get('shippingAddress') || 'Not provided'}`);
+            }
+            
+            addText(`File Format: ${formData.get('fileFormat') || 'Not specified'}`);
+            addText(`Needed By: ${formData.get('neededBy')}`);
+            addText(`Revisions: ${formData.get('revisions') || 'Not specified'}`);
+            addText(`Additional Info: ${formData.get('additionalInfo') || 'None'}`);
+            addText(`How They Heard: ${formData.get('howHeard') || 'Not specified'}`);
+            
+            // Save the PDF
+            const fileName = `Design_Request_${formData.get('clientName').replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
+            doc.save(fileName);
+            
+            alert('PDF downloaded! Please email it to Heidibuffington@gmail.com');
+        }
+
+        document.getElementById('designForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            let emailBody = 'NEW DESIGN REQUEST\n\n';
+            
+            // Section 1: Design Details
+            emailBody += '=== DESIGN DETAILS ===\n';
+            emailBody += `Name: ${formData.get('clientName')}\n`;
+            emailBody += `Email: ${formData.get('clientEmail')}\n`;
+            emailBody += `Product Type: ${formData.get('productType')}\n`;
+            emailBody += `Final Size: ${formData.get('finalSize')}\n`;
+            emailBody += `Quantity: ${formData.get('quantity') || 'Not specified'}\n`;
+            emailBody += `Color Preferences: ${formData.get('colorPreferences') || 'Not specified'}\n`;
+            emailBody += `Design Style: ${formData.get('designStyle') || 'Not specified'}\n`;
+            emailBody += `Design Description: ${formData.get('designDescription')}\n`;
+            emailBody += `Text Content: ${formData.get('textContent') || 'None'}\n`;
+            emailBody += `Purpose: ${formData.get('designPurpose') || 'Not specified'}\n`;
+            emailBody += `Target Audience: ${formData.get('targetAudience') || 'Not specified'}\n\n`;
+            
+            // Section 2: Production
+            emailBody += '=== PRODUCTION ===\n';
+            emailBody += `Printing: ${formData.get('printing') === 'heidi' ? 'Heidi will print' : 'Client will print'}\n`;
+            
+            if (formData.get('printing') === 'heidi') {
+                emailBody += `Sticker Finish: ${formData.get('stickerFinish') || 'Not specified'}\n`;
+                emailBody += `White Border: ${formData.get('whiteBorder') || 'Not specified'}\n`;
+                emailBody += `Cut Style: ${formData.get('cutStyle') || 'Not specified'}\n`;
+                emailBody += `Paper Type: ${formData.get('paperType') || 'Not specified'}\n`;
+                emailBody += `Shipping Address: ${formData.get('shippingAddress') || 'Not provided'}\n`;
+            }
+            
+            emailBody += `File Format: ${formData.get('fileFormat') || 'Not specified'}\n`;
+            emailBody += `Needed By: ${formData.get('neededBy')}\n`;
+            emailBody += `Revisions: ${formData.get('revisions') || 'Not specified'}\n`;
+            emailBody += `Additional Info: ${formData.get('additionalInfo') || 'None'}\n`;
+            emailBody += `How They Heard: ${formData.get('howHeard') || 'Not specified'}\n`;
+            
+            const mailtoLink = `mailto:Heidibuffington@gmail.com?subject=Design Request from ${encodeURIComponent(formData.get('clientName'))}&body=${encodeURIComponent(emailBody)}`;
+            
+            window.location.href = mailtoLink;
+            
+            alert('Your email client will open with the form details. Please send the email to complete your submission!');
+        });
+
+        // Set minimum date to today
+        document.getElementById('neededBy').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
